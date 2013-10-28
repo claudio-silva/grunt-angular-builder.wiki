@@ -1,0 +1,264 @@
+In order to obtain the best results with the build tool, some care should be taken with how you structure your code.
+
+#### Wrapped and unwrapped code
+
+The recommended practice is to always wrap the code in each source file like this:
+
+```js
+(function () {
+
+  var myPrivateVar = 1;
+
+  angular.module ('moduleName', []).
+
+    directive ('test', function () {
+      return {
+        restrict: 'E',
+        link: function (scope, element, attrs) {
+          return myPrivateFn ();
+        }
+      }
+    });
+
+  function myPrivateFn () {
+  }
+
+}) ();
+```
+
+Or like this:
+
+```js
+(function (exports) {
+
+  var myPrivateVar = 1;
+
+  exports.
+
+    directive ('test', function () {
+      return {
+        restrict: 'E',
+        link: function (scope, element, attrs) {
+          return myPrivateFn ();
+        }
+      }
+    });
+
+  function myPrivateFn () {
+  }
+
+}) (angular.module ('moduleName', []));
+```
+
+Code like the examples above will work just fine with the builder tool.
+
+Nevertheless, if your code consists only of module definitions, with no private functions or variables, you **don't need** to wrap it.
+
+For example:
+
+```js
+// Valid code.
+
+/* Comments are allowed. */
+
+angular.module ('moduleName', []).
+
+  service ('test', function () {
+    // do something
+  }).
+
+  factory ('test2', function () {
+    // do something
+  }).
+
+  directive ('test3', function () {
+    return {
+      restrict: 'E',
+      link: function (scope, element, attrs) {
+        // do something
+      }
+    }
+  });
+
+/** These are allowed too: */
+
+window.name = "Hello";
+console.log ("Hey!");
+```
+
+In this example source file, code is not wrapped, so the build tool will have to analyze it with more care. This **will be a little slower to build**.
+
+The build tool will run the code in an isolated sandbox to analyze whether the code will run the same way on debug builds and on release builds.
+
+> On release builds, each module's code is wrapped in an isolated javascript scope.  
+> On debug builds, code runs as it is.
+
+Statements like those two lines at the end of the example above will be accepted, as they will perform the same way whether wrapped or not.
+
+But the following code will be rejected, as it could have unintended side effects when transformed for a release build:
+
+```js
+// Dangerous code.
+
+// These variables may be used elsewhere, as they are global.
+var x = 1;
+e = 1;
+
+angular.module('moduleName', []).
+
+  service ('test2', function () {
+    return myPrivateFn3 ();
+  });
+
+// This function may be called elsewhere, as it is global.
+function myPrivateFn3 () {
+}
+```
+
+Here, three identifiers are added to the global scope: `x`, `e` and `myPrivateFn3`.  
+When running on a release build, those identifiers **will not** be added to the global scope. This may, or may not, have unintended consequences.
+
+> You may force the build tool to accept this kind of source code by running the `grunt` command with the `--force` option.
+
+#### Split your modules into several files
+
+Don't create gigantic monolithic module files!
+
+The main reason for using a build tool is to be able to split your code into as many files as you need, to make it more organized and simpler to understand.
+
+One way to organize your code is to create a folder for each module.  
+Inside that folder, you may create additional folders to group related functionality.  
+You may also nest some modules inside others, if you need to.
+
+Split your module's code into as many files as you want.  
+You can put many services and directives per file, or you may create a file for each service or directive, or you can mix both approaches.  
+Do what feels best for you.
+
+**One thing you shouldn't do, though, is to mix declarations for more than one module in the same source file!**  
+
+> The build tools accepts no more than one single module reference per source file.
+
+Example directory structure (not mandatory):
+
+```
+src
+ ├──module1
+ │  ├──services
+ │  │   ◆ service1.js
+ │  │   ◆ services2_and_3.js
+ │  ├──directives
+ │  │   ◆ my_directives.js
+ │  │   ◆ some_other_directive.js
+ │  ├──modules
+ │  │  ├──submodule A
+ │  │  │  ├──services
+ │  │  │  │    ...
+ │  │  │  ├──directives
+ │  │  │  │    ...
+ │  │  │  ├──other-stuff
+ │  │  │  │    ...
+ │  │  ├──submodule B
+ │  │  │    ...
+ ├──module2
+ │  ...
+```
+
+**You can, of course, organize your code in any way you want**. The build tool should be able to find and assemble all the related code, no matter into how many files and folders deep it was split to, or in which order they are read.
+
+#### Take care with module references
+
+To avoid redundancy and generate shorter code, the build tool replaces multiple references to the same angular module with variables.
+
+Suppose you have the following three files:
+
+- One that declares the module:
+
+```js
+angular.module ('moduleName', []).
+
+  service ('test', function () {
+    // do something
+  });
+  
+```
+
+- Another one that extends it with additional definitions:
+
+```js
+angular.module ('moduleName').
+
+  factory ('test2', function () {
+    // do something
+  });
+
+angular.module ('moduleName').constant ('X', 123);
+```
+
+- And another one that is wrapped in an isolated javascript scope:
+
+```js
+(function (mod) {
+  var private1;
+  
+  mod.service ('test4', function () {
+    // do something
+  });
+
+  function private2 () {}
+   
+}) (angular.module('moduleName'));
+```
+
+
+These would be assembled like this:
+
+```js
+(function (exports) {
+
+  exports.service ('test', function () {
+    // do something
+  });
+
+  exports.factory ('test2', function () {
+    // do something
+  });
+
+  exports.constant ('X', 123);
+
+  var private1;
+  
+  exports.service ('test4', function () {
+    // do something
+  });
+
+  function private2 () {}
+   
+}) (angular.module('moduleName', []));
+```
+
+As you can see, the build tool had to unwrap the content of file 3, and then rename the module reference from `mod` to the preconfigured name `exports`.
+
+> You can set your preferred name for module references using the `moduleVar` task configuration option.
+
+The example above would build just fine, although you may need to enable `renameModuleRefs`, otherwise the build will stop with a warning.
+
+This is so because **the build tool, by default, only allows safe operations.**
+
+The renaming operation is not bullet-proof and may, sometimes, fail to rename things properly. So, use this functionality with care.   
+
+**I recommend that you always use the same variable name for module references.**
+It's safer that way.
+
+#### Don't assign module references to variables
+
+Don't do this:
+
+```js
+var mod = angular.module('moduleName', []);
+
+mod.service ('test', function () {
+    // do something
+  });
+```
+
+Instead, use the method explained in the [first topic](#wrapped-and-unwrapped-code).
