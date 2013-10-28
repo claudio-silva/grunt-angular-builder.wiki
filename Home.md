@@ -1,5 +1,4 @@
-> A build tool for AngularJS applications
-
+---
 ## Table of contents
 
 #### The basics
