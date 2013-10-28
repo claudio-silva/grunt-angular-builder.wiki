@@ -142,25 +142,25 @@ Example directory structure (not mandatory):
 
 ```
 src
- ├──module1
- │  ├──services
- │  │   ◆ service1.js
- │  │   ◆ services2_and_3.js
- │  ├──directives
- │  │   ◆ my_directives.js
- │  │   ◆ some_other_directive.js
- │  ├──modules
- │  │  ├──submodule A
- │  │  │  ├──services
- │  │  │  │    ...
- │  │  │  ├──directives
- │  │  │  │    ...
- │  │  │  ├──other-stuff
- │  │  │  │    ...
- │  │  ├──submodule B
- │  │  │    ...
- ├──module2
- │  ...
+ |--module1
+ |  |--services
+ |  |    service1.js
+ |  |    services2_and_3.js
+ |  |--directives
+ |  |    my_directives.js
+ |  |    some_other_directive.js
+ |  |--modules
+ |  |  |--submodule A
+ |  |  |  |--services
+ |  |  |  |    ...
+ |  |  |  |--directives
+ |  |  |  |    ...
+ |  |  |  |--other-stuff
+ |  |  |  |    ...
+ |  |  |--submodule B
+ |  |  |    ...
+ |--module2
+ |  ...
 ```
 
 **You can, of course, organize your code in any way you want**. The build tool should be able to find and assemble all the related code, no matter into how many files and folders deep it was split to, or in which order they are read.
@@ -261,4 +261,4 @@ mod.service ('test', function () {
   });
 ```
 
-Instead, use the method explained in the [first topic](#wrapped-and-unwrapped-code).
+Instead, use the method explained in the [first topic](Writing-build-enabled-code#wrapped-and-unwrapped-code).
