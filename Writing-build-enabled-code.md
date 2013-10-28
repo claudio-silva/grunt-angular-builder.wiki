@@ -115,8 +115,8 @@ function myPrivateFn3 () {
 }
 ```
 
-Here, three identifiers are added to the global scope: `x`, `e` and `myPrivateFn3`.  
-When running on a release build, those identifiers **will not** be added to the global scope. This may, or may not, have unintended consequences.
+Here, three identifiers are added to the javascript global scope: `x`, `e` and `myPrivateFn3`.  
+When running on a release build, those identifiers **will not** be added to the javascript global scope. This may, or may not, have unintended consequences.
 
 > You may force the build tool to accept this kind of source code by running the `grunt` command with the `--force` option.
 
