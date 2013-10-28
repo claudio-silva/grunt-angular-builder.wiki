@@ -145,13 +145,17 @@ module.exports = function (grunt)
 };
 ```
 
+Those two alias tasks registered at the bottom are customizable shortcuts to your build process. They can be expanded with additional subtasks provided by other Grunt plugins.
+
 To assemble a release build of your project, run the command:
 `grunt release`
 
 To setup a debug build of your project, run the command:
 `grunt debug`
 
-> If you wish to minify/optimize your build files, or use javascript/css preprocessors, you can add the respective tasks to the `release` task list.
+> If you wish to minify/optimize your build files, or use javascript/css preprocessors, you can add the respective tasks to the `release` task list, __after__ the `angular-build-tool` task.
+
+> If you wish to compile files from other languages (coffeescript, less, etc) prior to the build step, you should add the respective tasks to the `release` task list, __before__ the `angular-build-tool` task.
 
 #### A more sophisticated config
 
