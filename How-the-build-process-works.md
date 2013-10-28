@@ -23,7 +23,7 @@ If running a release build, the following steps ensue:
 1. Output each module to the target javascript file, in the correct order determined by the dependency graph.
     - The source code for all files that contribute to a given module is extracted.
         - If it's already wrapped by a self-invoking function, the wrapper code is discarded.
-        - If it's not wrapped, analyze it to detect code running on the global scope that may change the scope's content and abort/warn if such code is found (_see why below_).
+        - If it's not wrapped, analyze it to detect code running on the javascript global scope that may change that scope's content and abort/warn if such code is found (_see why in [Writing build enabled code](Writing-build-enabled-code)_).
     - References to angular modules (variables or `angular.module` expressions) are refactored.
     - The transformed source code fragments are concatenated into a single block wrapped by a self-invoking function.  
     The generated code follows this pattern:  
