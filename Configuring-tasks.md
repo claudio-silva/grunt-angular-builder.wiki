@@ -98,7 +98,7 @@ Main module name. Only this module and its dependencies will be exported.
 ---
 ##### moduleVar
 Type `string`  
-Default `'exports'`
+Default `'declare'`
 
 Name of the variable representing the angular module being defined. This will be used inside self-invoked anonymous functions.
 

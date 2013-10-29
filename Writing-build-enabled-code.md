@@ -29,11 +29,11 @@ The recommended practice is to always wrap the code in each source file like thi
 Or like this:
 
 ```js
-(function (exports) {
+(function (declare) {
 
   var myPrivateVar = 1;
 
-  exports.
+  declare.
 
     directive ('test', function () {
       return {
@@ -213,21 +213,21 @@ angular.module ('moduleName').constant ('X', 123);
 These would be assembled like this:
 
 ```js
-(function (exports) {
+(function (declare) {
 
-  exports.service ('test', function () {
+  declare.service ('test', function () {
     // do something
   });
 
-  exports.factory ('test2', function () {
+  declare.factory ('test2', function () {
     // do something
   });
 
-  exports.constant ('X', 123);
+  declare.constant ('X', 123);
 
   var private1;
   
-  exports.service ('test4', function () {
+  declare.service ('test4', function () {
     // do something
   });
 
@@ -236,7 +236,7 @@ These would be assembled like this:
 }) (angular.module('moduleName', []));
 ```
 
-As you can see, the build tool had to unwrap the content of file 3, and then rename the module reference from `mod` to the preconfigured name `exports`.
+As you can see, the build tool had to unwrap the content of file 3, and then rename the module reference from `mod` to the preconfigured name `declare`.
 
 > You can set your preferred name for module references using the `moduleVar` task configuration option.
 
