@@ -2,8 +2,8 @@
 ## Table of contents
 
 #### The basics
-- [Configuring Tasks](wiki/Configuring-Tasks)
 - [Configuration Examples](wiki/Configuration-Examples)
+- [Configuring Tasks](wiki/Configuring-Tasks)
 - [Writing build enabled code](wiki/Writing-build-enabled-code)
 - [Including stylesheets in the build](wiki/Including-stylesheets-in-the-build)
 - [Organizing assets](wiki/Organizing-assets)
