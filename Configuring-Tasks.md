@@ -187,7 +187,7 @@ For a debug build, run the command:
 
 > These alias are just a suggestion. You may configure your Grunt tasks in any way you want.
 
-### Integrating with other Grunt tasks
+#### Integrating with other Grunt tasks
 
 If you wish to minify/optimize your build files, you can add the respective tasks to the `release` task list, __after__ the `angular-build-tool` task.
 
@@ -195,7 +195,7 @@ If you wish to compile files from other languages to javascript (coffeescript, t
 
 If you use CSS preprocessors, you may have to add the respective tasks to both the `release` and the `debug` task lists.
 
-#### A more sophisticated config
+### A more sophisticated config
 
 ```js
 module.exports = function (grunt)
@@ -299,3 +299,15 @@ In the example above, the tasks `release` and `release1` do the same, as do `deb
 
 But, while `release` builds all targets, `release1` builds just the specified ones.  
 As for the `lib-release` task, only `library1` is built.
+
+### Composite builds
+
+It is possible to append the output of a build step to the output of another. That way, you can concatenate multiple libraries, for instance, to your main application file.
+
+The main advantage of doing so, instead of using the `grunt-contrib-concat` plugin, is that it's simpler and faster this way and it avoids the creation of many temporary files.
+
+All you have to do is to make the properties `targetScript` or `targetCSS` of more than one file group or task target to have the same filename.
+
+Concatenation will be performed in the task precedence order.
+
+> This is specially useful if you need to mix AngularJS based code with non-AngularJS code and assemble it all into a single release file.
