@@ -1,6 +1,6 @@
 Task targets, files and options may be specified according to the grunt [Configuring tasks](http://gruntjs.com/configuring-tasks) guide.
 
-Do note, however, that destination targets are not set via the standard `dest` property. Instead, the destinations for each file group are specified with the following properties:
+Do note, however, that destination targets are not set via the standard `dest` property; instead, the destinations for each file group are specified with the following properties:
 
 ### Extra file group properties
 
@@ -32,6 +32,25 @@ Relative paths for the source files as specified in stylesheet asset urls are pr
 
 If this property is specified, Urls on the exported stylesheets will be rebased to this folder.  
 Otherwise, the assets will be stored relatively to folder of the `targetCSS` file.
+
+---
+##### forceInclude
+Type: `string|Array.<string>`  
+Required: `no`
+
+A list of filenames or glob patterns that specify which javascript files should always be included in the build, even if they have no module declarations.
+
+__Warning:__ the files must also be matched by `src` to be included.
+
+> __Note:__ patterns without slashes will match against the basename of the path even if it contains slashes, eg. pattern `*.js` will match filepath `path/to/file.js`.
+
+Usually, when a script file is found in the set of source files which doesn't contain a module declaration, that file is ignored.  
+But, if the file name and path matches a file name or glob pattern specified here, it will still be included.
+
+Non-module files are output in the same order they were read, and <b>before</b> any module.
+
+> You can append the current step's result script to another one that resulted from a previous build step.  
+If you specify a target or file group exclusively for standalone script files and append the result to other built files, you will have more control on the order of the assembled files.
 
 ---
 ### Arguments
@@ -71,7 +90,8 @@ You may specify options shared by all targets or set specific options for each t
 
 ---
 ##### main
-Type `string`
+Type `string`  
+Optional: `no`
 
 Main module name. Only this module and its dependencies will be exported.
 
@@ -113,6 +133,17 @@ The use of this setting as an option is, probably, not what you want.
 Use the `debug` task argument instead (see above).
 
 ---
+##### externalModules
+Type `Array.<string>`  
+Default: `null`
+
+A list of module names to ignore when building.  
+
+This allows the source code to contain references to modules not present in the build (ex. 3rd party libraries that are loaded independently).
+
+If a module reference (for module access or for declaring a dependency) is found in the source code, which targets a module that is not declared anywhere in the build's source files, the build operation aborts when that module name is not present on this list.
+
+---
 ## Usage Examples
 
 ### Basic Use
@@ -130,8 +161,7 @@ module.exports = function (grunt)
       },
       application: {
         src:          'src/**/*.js',
-        targetScript: 'build/project.js',
-        targetCSS:    'build/project.css'
+        targetScript: 'build/project.js'
       }
     }
 
@@ -145,17 +175,25 @@ module.exports = function (grunt)
 };
 ```
 
+#### The recommended tasks alias
+
 Those two alias tasks registered at the bottom are customizable shortcuts to your build process. They can be expanded with additional subtasks provided by other Grunt plugins.
 
 To assemble a release build of your project, run the command:
 `grunt release`
 
-To setup a debug build of your project, run the command:
+For a debug build, run the command:
 `grunt debug`
 
-> If you wish to minify/optimize your build files, or use javascript/css preprocessors, you can add the respective tasks to the `release` task list, __after__ the `angular-build-tool` task.
+> These alias are just a suggestion. You may configure your Grunt tasks in any way you want.
 
-> If you wish to compile files from other languages (coffeescript, less, etc) prior to the build step, you should add the respective tasks to the `release` task list, __before__ the `angular-build-tool` task.
+### Integrating with other Grunt tasks
+
+If you wish to minify/optimize your build files, you can add the respective tasks to the `release` task list, __after__ the `angular-build-tool` task.
+
+If you wish to compile files from other languages to javascript (coffeescript, typescript, etc), they must be compiled prior to the build step, so you should add the respective tasks to the `release` task list __before__ the `angular-build-tool` task.
+
+If you use CSS preprocessors, you may have to add the respective tasks to both the `release` and the `debug` task lists.
 
 #### A more sophisticated config
 
