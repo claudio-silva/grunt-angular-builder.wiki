@@ -37,9 +37,7 @@ So, perhaps you find yourself in one of these scenarios:
 
 - You're using some hand-made custom solution but are not quite satisfied with it.
 
-Now, if only someone out there made a build tool perfectly adapted to the needs of an Angular developer...
-
-Well, you've found it!
+If any of these ring a bell, then perhaps it's time for you to try the 'angular-build-tool'.
 
 ---
 
