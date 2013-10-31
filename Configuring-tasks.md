@@ -155,3 +155,7 @@ All you have to do is to make the properties `targetScript` or `targetCSS` of mo
 Concatenation will be performed in the task precedence order.
 
 > This is specially useful if you need to mix AngularJS based code with non-AngularJS code and assemble it all into a single release file.
+
+---
+
+-> Next: [Writing build enabled code](wiki/Writing-build-enabled-code) <-

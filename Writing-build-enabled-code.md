@@ -262,3 +262,7 @@ mod.service ('test', function () {
 ```
 
 Instead, use the method explained in the [first topic](Writing-build-enabled-code#wrapped-and-unwrapped-code).
+
+---
+
+-> Next: [Including stylesheets in the build](wiki/Including-stylesheets-in-the-build) <-

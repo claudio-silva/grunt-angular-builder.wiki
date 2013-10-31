@@ -152,3 +152,7 @@ In the example above, the tasks `release` and `release1` do the same, as do `deb
 
 But, while `release` builds all targets, `release1` builds just the specified ones.  
 As for the `lib-release` task, only `library1` is built.
+
+---
+
+-> Next: [Configuring tasks](wiki/Configuring-tasks) <-
