@@ -25,9 +25,9 @@ Nevertheless,  there are needs that are quite specific to applications based on 
 
 ### The case for an AngularJS build tool
 
-AngularJS is an amazing framework and one of the best for developing a modern web application.
+AngularJS is an amazing framework and one of the best for developing sophisticated web application.
 
-The only problem is, while Angular promotes modular development, it doesn't provide a solution for finding all the required source files of your app and loading them in the correct order. It lets that, humm... _"trivial"_ task, up to you to solve!...
+The only problem is, while Angular promotes modular development, it doesn't provide a solution for finding all the required source files of your app and loading them in the correct order. It lets that, humm... _"trivial"_ task, up for you to solve!...
 
 So, perhaps you find yourself in one of these scenarios:
 
