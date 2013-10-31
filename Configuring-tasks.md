@@ -23,17 +23,6 @@ Target CSS file name.
 The packaged stylesheets will be saved to this path.
 
 ---
-##### assetsTargetFolder
-Type `string`  
-Required: `no`
-
-Target folder path for publishing assets.  
-Relative paths for the source files as specified in stylesheet asset urls are preserved on the output, so the required folder structure will be recreated on the output target.
-
-If this property is specified, Urls on the exported stylesheets will be rebased to this folder.  
-Otherwise, the assets will be stored relatively to folder of the `targetCSS` file.
-
----
 ##### forceInclude
 Type: `string|Array.<string>`  
 Required: `no`
