@@ -25,11 +25,11 @@ Nevertheless,  there are needs that are quite specific to applications based on 
 
 ### The case for an AngularJS build tool
 
-AngularJS is an amazing framework and one of the best for developing sophisticated web application.
+AngularJS is an amazing framework and one of the best for developing highly sophisticated web applications.
 
-The only problem is, while Angular promotes modular development, it doesn't provide a solution for finding all the required source files of your app and loading them in the correct order. It lets that, humm... _"trivial"_ task, up for you to solve!...
+The only problem is, while Angular promotes modular development, it doesn't provide a solution for finding all the required source files of your app and loading them in the correct order. It lets that, humm... _"trivial"_ task up for you to solve!...
 
-So, perhaps you find yourself in one of these scenarios:
+So, perhaps you're already facing one of these scenarios:
 
 - You're manually defining your source files' include order and are fed up with it.
 
@@ -37,7 +37,7 @@ So, perhaps you find yourself in one of these scenarios:
 
 - You're using some hand-made custom solution but are not quite satisfied with it.
 
-If any of these ring a bell, then perhaps it's time for you to try the 'angular-build-tool'.
+If any of these ring a bell, then perhaps it's time for you to try the 'angular-build-tool'!
 
 ---
 
