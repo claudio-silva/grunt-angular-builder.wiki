@@ -15,6 +15,4 @@
 #### Advanced use
 
 - [How the build process works](wiki/How-the-build-process-works)
-- [Build directives](wiki/Build-directives)
-
 <br>
