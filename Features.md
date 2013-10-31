@@ -26,4 +26,4 @@ This Grunt plugin:
 
 ---
 
--> Next: [Configuration examples](wiki/Configuration-examples) <-
+Next: [Configuration examples](Configuration-examples)

@@ -10,4 +10,4 @@ However, if an `assetsTargetFolder` is specified for the build target, assets ar
 
 ---
 
--> Next: [How the build process works](wiki/How-the-build-process-works) <-
+Next: [How the build process works](How-the-build-process-works)

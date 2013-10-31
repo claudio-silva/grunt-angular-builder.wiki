@@ -265,4 +265,4 @@ Instead, use the method explained in the [first topic](Writing-build-enabled-cod
 
 ---
 
--> Next: [Including stylesheets in the build](wiki/Including-stylesheets-in-the-build) <-
+Next: [Including stylesheets in the build](Including-stylesheets-in-the-build)

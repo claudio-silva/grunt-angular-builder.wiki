@@ -155,4 +155,4 @@ As for the `lib-release` task, only `library1` is built.
 
 ---
 
--> Next: [Configuring tasks](wiki/Configuring-tasks) <-
+Next: [Configuring tasks](Configuring-tasks)

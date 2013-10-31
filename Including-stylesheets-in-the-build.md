@@ -30,4 +30,4 @@ The specified path should be a relative path (not starting with `/`), which will
 
 ---
 
--> Next: [Assets management](wiki/Assets-management) <-
+Next: [Assets management](Assets-management)

@@ -43,4 +43,4 @@ Well, you've found it!
 
 ---
 
--> Next: [Features](wiki/Features) <-
+Next: [Features](Features)
