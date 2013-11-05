@@ -23,8 +23,17 @@ Target CSS file name.
 The packaged stylesheets will be saved to this path.
 
 ---
+##### assetsTargetFolder
+Type `string`  
+Required: `no`
+
+Target folder path for publishing assets.  
+Relative paths for the source files as specified in stylesheet asset urls are preserved on the output, so the required folder structure will be recreated on the output target.  
+Urls on the exported stylesheets will be rebased to this folder.
+
+---
 ##### forceInclude
-Type: `string|Array.<string>`  
+Type: `string|string[]`  
 Required: `no`
 
 A list of filenames or glob patterns that specify which javascript files should always be included in the build, even if they have no module declarations.
@@ -82,14 +91,17 @@ You may specify options shared by all targets or set specific options for each t
 Type `string`  
 Optional: `no`
 
-Main module name. Only this module and its dependencies will be exported.
+Main module name.  
+Only this module and its dependencies will be exported.
 
 ---
 ##### moduleVar
 Type `string`  
 Default `'declare'`
 
-Name of the variable representing the angular module being defined. This will be used inside self-invoked anonymous functions.
+Name of the variable representing the angular module being defined.  
+This will be used inside self-invoked anonymous functions.  
+The default value is a relatively uncommon name. You may select another if this one causes a conflict with existing code.
 
 ---
 ##### renameModuleRefs
@@ -98,8 +110,7 @@ Default `false`
 
 When <code>true</code>, angular module references passed as arguments to self-invoking functions will be renamed to <code>config.moduleVar</code>.
 
-When <code>false</code>, if the module reference parameter has a name other than the one defined on <code>config.moduleVar</code>,
-a warning will be issued and the task will stop, unless the `--force` option is specified.
+When <code>false</code>, if the module reference parameter has a name other than the one defined on <code>config.moduleVar</code>, a warning will be issued and the task will stop, unless the `--force` option is specified.
 
 ---
 ##### symlinkAssets
@@ -123,7 +134,7 @@ Use the `debug` task argument instead (see above).
 
 ---
 ##### externalModules
-Type `Array.<string>`  
+Type `string|string[]`  
 Default: `null`
 
 A list of module names to ignore when building.  
@@ -131,6 +142,23 @@ A list of module names to ignore when building.
 This allows the source code to contain references to modules not present in the build (ex. 3rd party libraries that are loaded independently).
 
 If a module reference (for module access or for declaring a dependency) is found in the source code, which targets a module that is not declared anywhere in the build's source files, the build operation aborts when that module name is not present on this list.
+
+---
+##### indent
+Type `string`  
+Default: `'  '` (two spaces)
+
+Indentation white space for one level.  
+You may, for instance, configure it for tabs or additional spaces.
+
+---
+##### indent
+Type `string`  
+Default: `'\n\n\n'` (three empty lines)
+
+This string will be appended to each module definition block.  
+Use this to increase the readability of the generated script by visually separating each module from the previous one.
+
 
 ---
 ### Composite builds
