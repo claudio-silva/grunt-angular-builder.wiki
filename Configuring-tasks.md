@@ -152,7 +152,7 @@ Indentation white space for one level.
 You may, for instance, configure it for tabs or additional spaces.
 
 ---
-##### indent
+##### moduleFooter
 Type `string`  
 Default: `'\n\n\n'` (three empty lines)
 
