@@ -62,13 +62,13 @@ You may define additional targets to build other libraries or applications using
 > **Note:** I don't recommend using targets to differentiate release builds from debug builds. You should use the `debug` task argument for that (see below).  
 > But if you still wish to do so, you may specify the `debug` property on an options object on each target.
 
-If you invoke the `angular-build-tool` task with no arguments, all targets will run.
+If you invoke the `angular-builder` task with no arguments, all targets will run.
 
-To run a specific target, append `:target-name` to the task name, like this: `angular-build-tool:application`.
+To run a specific target, append `:target-name` to the task name, like this: `angular-builder:application`.
 
-To specify additional arguments for the target, append `:option1-name:option2-name:etc` to the **target** name, like this: `angular-build-tool:application:debug`.
+To specify additional arguments for the target, append `:option1-name:option2-name:etc` to the **target** name, like this: `angular-builder:application:debug`.
 
-To specify additional arguments for all targets, append `::option1-name:option2-name:etc` to the **task** name, like this: `angular-build-tool::debug`.
+To specify additional arguments for all targets, append `::option1-name:option2-name:etc` to the **task** name, like this: `angular-builder::debug`.
 
 Currently, the only available argument is:
 

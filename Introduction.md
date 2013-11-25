@@ -37,7 +37,7 @@ So, perhaps you're already facing one of these scenarios:
 
 - You're using some hand-made custom solution but are not quite satisfied with it.
 
-If any of these ring a bell, then perhaps it's time for you to try the 'angular-build-tool'!
+If any of these ring a bell, then perhaps it's time for you to try the 'angular-builder'!
 
 ---
 

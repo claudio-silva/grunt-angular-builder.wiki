@@ -8,7 +8,7 @@ module.exports = function (grunt)
 {
   grunt.initConfig ({
 
-    'angular-build-tool': {
+    'angular-builder': {
       options: {
         main: 'mainModuleName'
       },
@@ -20,10 +20,10 @@ module.exports = function (grunt)
 
   });
   
-  grunt.loadNpmTasks ('grunt-angular-build-tool');
+  grunt.loadNpmTasks ('grunt-angular-builder');
   
-  grunt.registerTask ('release', ['angular-build-tool']);
-  grunt.registerTask ('debug', ['angular-build-tool::debug']);
+  grunt.registerTask ('release', ['angular-builder']);
+  grunt.registerTask ('debug', ['angular-builder::debug']);
 
 };
 ```
@@ -42,9 +42,9 @@ For a debug build, run the command:
 
 #### Integrating with other Grunt tasks
 
-If you wish to minify/optimize your build files, you can add the respective tasks to the `release` task list, __after__ the `angular-build-tool` task.
+If you wish to minify/optimize your build files, you can add the respective tasks to the `release` task list, __after__ the `angular-builder` task.
 
-If you wish to compile files from other languages to javascript (coffeescript, typescript, etc), they must be compiled prior to the build step, so you should add the respective tasks to the `release` task list __before__ the `angular-build-tool` task.
+If you wish to compile files from other languages to javascript (coffeescript, typescript, etc), they must be compiled prior to the build step, so you should add the respective tasks to the `release` task list __before__ the `angular-builder` task.
 
 If you use CSS preprocessors, you may have to add the respective tasks to both the `release` and the `debug` task lists.
 
@@ -64,7 +64,7 @@ module.exports = function (grunt)
   grunt.initConfig ({
     conf: conf,
 
-    'angular-build-tool': {
+    'angular-builder': {
       options:     {
         main: '<%= conf.mainModuleName %>'
       },
@@ -86,10 +86,10 @@ module.exports = function (grunt)
 
   });
   
-  grunt.loadNpmTasks ('grunt-angular-build-tool');
+  grunt.loadNpmTasks ('grunt-angular-builder');
   
-  grunt.registerTask ('release', ['angular-build-tool']);
-  grunt.registerTask ('debug', ['angular-build-tool::debug']);
+  grunt.registerTask ('release', ['angular-builder']);
+  grunt.registerTask ('debug', ['angular-builder::debug']);
 
 };
 ```
@@ -115,7 +115,7 @@ module.exports = function (grunt)
 {
   grunt.initConfig ({
 
-    'angular-build-tool': {
+    'angular-builder': {
       options: {
         main: 'mainModuleName'
       },
@@ -133,16 +133,16 @@ module.exports = function (grunt)
 
   });
   
-  grunt.loadNpmTasks ('grunt-angular-build-tool');
+  grunt.loadNpmTasks ('grunt-angular-builder');
   
-  grunt.registerTask ('release', ['angular-build-tool']);
-  grunt.registerTask ('debug', ['angular-build-tool::debug']);
+  grunt.registerTask ('release', ['angular-builder']);
+  grunt.registerTask ('debug', ['angular-builder::debug']);
 
-  grunt.registerTask ('release1', ['angular-build-tool:application', 'angular-build-library1']);
-  grunt.registerTask ('debug1', ['angular-build-tool:application:debug', 'angular-build-library1:debug']);
+  grunt.registerTask ('release1', ['angular-builder:application', 'angular-build-library1']);
+  grunt.registerTask ('debug1', ['angular-builder:application:debug', 'angular-build-library1:debug']);
 
-  grunt.registerTask ('lib-release', ['angular-build-tool:library1']);
-  grunt.registerTask ('lib-debug', ['angular-build-tool:library1:debug']);
+  grunt.registerTask ('lib-release', ['angular-builder:library1']);
+  grunt.registerTask ('lib-debug', ['angular-builder:library1:debug']);
 
 };
 
