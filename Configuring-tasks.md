@@ -23,10 +23,10 @@ You may select another identifier if the default one causes a conflict with exis
 
 ---
 ##### rebaseDebugUrls
-Type `{ match: RegExp|string|false, replaceWith: string }`  
+Type `{ match: RegExp|string, replaceWith: string }[]`  
 Required: `no`
 
-Transform the generated debug URLs of the source files. It's a regexp match and replace.
+Transform the generated debug URLs of the source files. It's an array of regexp match and replace records.
 
 ---
 ##### stylesheetsConfigProperty
