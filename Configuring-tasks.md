@@ -1,35 +1,111 @@
 Task targets, files and options may be specified according to the grunt [Configuring tasks](http://gruntjs.com/configuring-tasks) guide.
 
-Do note, however, that destination targets are not set via the standard `dest` property; instead, the destinations for each file group are specified with the following properties:
+### Options
 
+You may specify options shared by all targets or set specific options for each target, or any combination of both.
+
+---
+##### main
+Type `string`  
+Optional: `no`
+
+Main module name.  
+Only this module and its dependencies will be exported.
+
+---
+##### moduleVar
+Type `string`  
+Default `'module'`
+
+Name of the variable representing the angular module being defined.  
+This will be used inside self-invoked anonymous functions.  
+You may select another identifier if the default one causes a conflict with existing code.
+
+---
+##### rebaseDebugUrls
+Type `{ match: RegExp|string|false, replaceWith: string }`  
+Required: `no`
+
+Transform the generated debug URLs of the source files. It's a regexp match and replace.
+
+---
+##### stylesheetsConfigProperty
+Type `string`  
+Required: `no`  
+Default: `'angularStylesheets'`
+
+The name of the Gruntfile config property to where the list of required stylesheet paths will be exported.  
+These stylesheets are those required by javascript files included in the build via build-directives.
+
+---
+##### templatesConfigProperty
+Type `string`  
+Required: `no`  
+Default: `'angularTemplates'`
+
+The name of the Gruntfile config property to where the list of required template paths  will be exported.  
+These HTML templates are those required by javascript files included in the build via build-directives.
+
+---
+##### renameModuleRefs
+Type `boolean`  
+Default `false`
+
+When <code>true</code>, angular module references passed as arguments to self-invoking functions will be renamed to <code>config.moduleVar</code>.
+
+When <code>false</code>, if the module reference parameter has a name other than the one defined on <code>config.moduleVar</code>, a warning will be issued and the task will stop, unless the `--force` option is specified.
+
+---
+##### symlinkAssets
+Type `boolean`  
+Default `true`
+
+When `false`, required assets are copied to the assets target folder.
+
+When `true`, symlinks are generated instead. This speeds up the build operation considerably, and also saves disk space.
+
+If your operating system does not support symlinks, or if you want to archive or upload the build output, use `false`.
+
+---
+##### debug
+Type `boolean`  
+Default `false`
+
+The kind of build to be generated.  
+The use of this setting as an option is, probably, not what you want.  
+Use the `debug` task argument instead (see above).
+
+---
+##### externalModules
+Type `string|string[]`  
+Default: `null`
+
+A list of module names to ignore when building.  
+
+This allows the source code to contain references to modules not present in the build (ex. 3rd party libraries that are loaded independently).
+
+If a module reference (for module access or for declaring a dependency) is found in the source code, which targets a module that is not declared anywhere in the build's source files, the build operation aborts when that module name is not present on this list.
+
+---
+##### indent
+Type `string`  
+Default: `'  '` (two spaces)
+
+Indentation white space for one level.  
+You may, for instance, configure it for tabs or additional spaces.
+
+---
+##### moduleFooter
+Type `string`  
+Default: `'\n\n\n'` (three empty lines)
+
+This string will be appended to each module definition block.  
+Use this to increase the readability of the generated script by visually separating each module from the previous one.
+
+---
 ### Extra file group properties
 
-_View examples below to understand where they should be specified._
-
----
-##### targetScript
-Type `string`  
-Required: `yes`
-
-Target javascript file name.  
-The javascript build output will be saved to this path.
-
----
-##### targetCSS
-Type `string`  
-Required: `no`
-
-Target CSS file name.  
-The packaged stylesheets will be saved to this path.
-
----
-##### assetsTargetFolder
-Type `string`  
-Required: `no`
-
-Target folder path for publishing assets.  
-Relative paths for the source files as specified in stylesheet asset urls are preserved on the output, so the required folder structure will be recreated on the output target.  
-Urls on the exported stylesheets will be rebased to this folder.
+> View the [Configuration Examples](Configuration-Examples) page to understand where they should be specified.
 
 ---
 ##### forceInclude
@@ -80,85 +156,6 @@ Default `false`
 The kind of build to be generated.  
 When not specified (`false`), the tool builds a single optimized javascript file with all required source code in the correct loading order.  
 When specified (`true`), the tool builds a script that loads all the required source files in the correct loading order.
-
----
-### Options
-
-You may specify options shared by all targets or set specific options for each target, or any combination of both.
-
----
-##### main
-Type `string`  
-Optional: `no`
-
-Main module name.  
-Only this module and its dependencies will be exported.
-
----
-##### moduleVar
-Type `string`  
-Default `'declare'`
-
-Name of the variable representing the angular module being defined.  
-This will be used inside self-invoked anonymous functions.  
-The default value is a relatively uncommon name. You may select another if this one causes a conflict with existing code.
-
----
-##### renameModuleRefs
-Type `boolean`  
-Default `false`
-
-When <code>true</code>, angular module references passed as arguments to self-invoking functions will be renamed to <code>config.moduleVar</code>.
-
-When <code>false</code>, if the module reference parameter has a name other than the one defined on <code>config.moduleVar</code>, a warning will be issued and the task will stop, unless the `--force` option is specified.
-
----
-##### symlinkAssets
-Type `boolean`  
-Default `false`
-
-When `false`, required assets are copied to the assets target folder.
-
-When `true`, symlinks are generated instead. This speeds up the build operation considerably, and also saves disk space.
-
-If your operating system does not support symlinks, or if you want to archive or upload the build output, use `false`.
-
----
-##### debug
-Type `boolean`  
-Default `false`
-
-The kind of build to be generated.  
-The use of this setting as an option is, probably, not what you want.  
-Use the `debug` task argument instead (see above).
-
----
-##### externalModules
-Type `string|string[]`  
-Default: `null`
-
-A list of module names to ignore when building.  
-
-This allows the source code to contain references to modules not present in the build (ex. 3rd party libraries that are loaded independently).
-
-If a module reference (for module access or for declaring a dependency) is found in the source code, which targets a module that is not declared anywhere in the build's source files, the build operation aborts when that module name is not present on this list.
-
----
-##### indent
-Type `string`  
-Default: `'  '` (two spaces)
-
-Indentation white space for one level.  
-You may, for instance, configure it for tabs or additional spaces.
-
----
-##### moduleFooter
-Type `string`  
-Default: `'\n\n\n'` (three empty lines)
-
-This string will be appended to each module definition block.  
-Use this to increase the readability of the generated script by visually separating each module from the previous one.
-
 
 ---
 ### Composite builds

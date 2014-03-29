@@ -13,8 +13,8 @@ module.exports = function (grunt)
         main: 'mainModuleName'
       },
       application: {
-        src:          'src/**/*.js',
-        targetScript: 'build/project.js'
+        src:  'src/**/*.js',
+        dest: 'build/project.js'
       }
     }
 
@@ -71,14 +71,12 @@ module.exports = function (grunt)
       application: {
         files: [
           {
-            src:          '<%= conf.srcPath %>/<%= conf.projectName %>/**/*.js',
-            targetScript: '<%= conf.buildPath %>/<%= conf.projectName %>.js',
-            targetCSS:    '<%= conf.buildPath %>/<%= conf.projectName %>.css'
+            src:  '<%= conf.srcPath %>/<%= conf.projectName %>/**/*.js',
+            dest: '<%= conf.buildPath %>/<%= conf.projectName %>.js'
           },
           {
-            src:          '<%= conf.srcPath %>/library1/**/*.js',
-            targetScript: '<%= conf.buildPath %>/library1.js',
-            targetCSS:    '<%= conf.buildPath %>/library1.css'
+            src:  '<%= conf.srcPath %>/library1/**/*.js',
+            dest: '<%= conf.buildPath %>/library1.js'
           }
         ]
       }
@@ -120,14 +118,12 @@ module.exports = function (grunt)
         main: 'mainModuleName'
       },
       application: {
-        src:          'src/app/**/*.js',
-        targetScript: 'build/project.js',
-        targetCSS:    'build/project.css'
+        src:  'src/app/**/*.js',
+        dest: 'build/project.js'
       },
       library1: {
-        src:          'src/library1/**/*.js',
-        targetScript: 'build/library1.js',
-        targetCSS:    'build/library1.css'
+        src:  'src/library1/**/*.js',
+        dest: 'build/library1.js'
       }
     }
 
