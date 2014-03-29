@@ -1,4 +1,5 @@
-### Why stylesheets processing is included in the builder?
+---
+### Why is stylesheets processing included in the builder?
 
 1. So that you can include in your build only the stylesheets that are **actually** required by your application (i.e. stylesheets from unused modules are not included).
 
@@ -51,4 +52,4 @@ See [Configuration Examples](Configuration-Examples).
 
 ---
 
-Next: - [Including templates in the build](wiki/Including-templates-in-the-build)
+Next: - [Including templates in the build](Including-templates-in-the-build)

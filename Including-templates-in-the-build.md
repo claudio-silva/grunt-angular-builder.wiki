@@ -1,4 +1,5 @@
-### Why templates processing is included in the builder?
+---
+### Why is templates processing included in the builder?
 
 So that you can include in your build only the templates that are **actually** required by your application (i.e. templates from unused modules are not included).
 
