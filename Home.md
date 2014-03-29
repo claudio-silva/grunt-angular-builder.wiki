@@ -2,7 +2,6 @@
 ## Table of contents
 
 - [Introduction](wiki/Introduction)
-- [Features](wiki/Features)
 
 #### The basics
 

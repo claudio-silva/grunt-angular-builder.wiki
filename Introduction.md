@@ -41,4 +41,4 @@ If any of these ring a bell, then perhaps it's time for you to try the 'angular-
 
 ---
 
-Next: [Features](Features)
+Next: [Configuration examples](Configuration-examples)
