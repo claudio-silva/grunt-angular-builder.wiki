@@ -104,7 +104,7 @@ The example above assumes:
 
 ### A multiple target example
 
-This last example splits the build process into multiple targets.
+This example splits the build process into multiple targets.
 
 This allows you to build each target independently, or to build them all in sequence.
 
@@ -148,6 +148,88 @@ In the example above, the tasks `release` and `release1` do the same, as do `deb
 
 But, while `release` builds all targets, `release1` builds just the specified ones.  
 As for the `lib-release` task, only `library1` is built.
+
+### Building stylesheets, templates and assets
+
+Here we have a more complete build example that also exports stylesheets and templates.
+
+As you can see, Angular-Builder integrates well with other Grunt plugins. Some tasks are better delegated to plugins that are more suited for the job. That also allows you more control and flexibility in the way you customize tasks to your specific needs.
+
+In this example, integration with other plugins is achieved via the `requiredStylesheets` and `requiredTemplates` configuration options. These are not defined anywhere in the Gruntfile; their values are exported by Angular-Builder when it is run.
+
+The `concat` plugin is responsible for concatenating all the required stylesheets into a single stylesheet file, in the order defined by Angular-Builder.
+
+The `ngtemplates` plugin is reponsible for concatenating all the required templates, in the order defined by Angular-Builder, and embedding them in a single javascript file using Angular's `$templateCache` service.
+
+
+```js
+module.exports = function (grunt)
+{
+  grunt.initConfig ({
+
+    // Before generating any new files, remove any previously-created files.
+    clean:  {
+      app: ['dist']
+    },
+
+    'angular-builder': {
+      options: {
+        main:            'mainModuleName'
+        buildAssets:     true,
+        assetsTargetDir: 'styles',
+        symlinkAssets:   true
+      },
+      app: {
+        src:  'src/app/**/*.js',
+        dest: 'build/project.js'
+      }
+    },
+
+    'concat':
+      app: {
+        src:  '<%= requiredStylesheets %>',
+        dest: 'dist/styles.css'
+      }
+    },
+
+    ngtemplates: {
+      options: {
+        module:  'mainModuleName',
+        htmlmin: {
+          removeComments:               true,  // Only if you don't use comment directives!
+          removeCommentsFromCDATA:      false, // Remove HTML comments from inside <script> and <style>.
+          removeCDATASectionsFromCDATA: false, // Remove CDATA sections from inside <script> and <style>.
+          collapseWhitespace:           true,
+          collapseBooleanAttributes:    true,  // <input disabled="disabled"> => <input disabled>
+          removeAttributeQuotes:        true,  // Remove attribute quotes when it's safe to do so.
+          removeRedundantAttributes:    false, // Remove redundant attributes like type="text/javascript".
+          removeEmptyAttributes:        false, // Remove empty (or blank) attributes.
+          removeOptionalTags:           true,  // Some elements are allowed to have their tags omitted, like </td>.
+          removeEmptyElements:          false  // Experimental
+        }
+      },
+      app:     {
+        options: { base: '' },
+        src:     '<%= requiredTemplates %>',
+        dest:    'dist/templates.js'
+      }
+    }
+
+  });
+  
+  grunt.loadNpmTasks ('grunt-angular-builder');
+  grunt.loadNpmTasks ('grunt-contrib-clean');
+  grunt.loadNpmTasks ('grunt-contrib-concat');
+  grunt.loadNpmTasks ('grunt-angular-templates');
+  
+  grunt.registerTask ('release', ['clean', 'angular-builder:app', 'concat:app']);
+  grunt.registerTask ('debug', ['clean', 'angular-builder:app:debug']);
+
+};
+
+```
+
+The debug task has no stylehseets or templates concatenation, as in debug mode they will be read directly from their original locations.
 
 ---
 

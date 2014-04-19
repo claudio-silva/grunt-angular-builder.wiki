@@ -32,7 +32,7 @@ Transform the generated debug URLs of the source files. It's an array of regexp 
 ##### stylesheetsConfigProperty
 Type `string`  
 Required: `no`  
-Default: `'angularStylesheets'`
+Default: `'requiredStylesheets'`
 
 The name of the Gruntfile config property to where the list of required stylesheet paths will be exported.  
 These stylesheets are those required by javascript files included in the build via build-directives.
@@ -41,10 +41,19 @@ These stylesheets are those required by javascript files included in the build v
 ##### templatesConfigProperty
 Type `string`  
 Required: `no`  
-Default: `'angularTemplates'`
+Default: `'requiredTemplates'`
 
 The name of the Gruntfile config property to where the list of required template paths  will be exported.  
 These HTML templates are those required by javascript files included in the build via build-directives.
+
+---
+##### scriptsConfigProperty
+Type `string`  
+Required: `no`  
+Default: `'requiredScripts'`
+
+The name of the Gruntfile config property to where the list of required script paths will be exported.  
+These scripts are all those that are actually required by your project, including forced includes.
 
 ---
 ##### renameModuleRefs
@@ -65,6 +74,22 @@ When `false`, required assets are copied to the assets target folder.
 When `true`, symlinks are generated instead. This speeds up the build operation considerably, and also saves disk space.
 
 If your operating system does not support symlinks, or if you want to archive or upload the build output, use `false`.
+
+---
+##### buildAssets
+Type `boolean`  
+Default `false`
+
+Set to `true` to enable the assets builder.
+
+---
+##### assetsTargetDir
+Type `string`  
+Default `''`
+
+Directory path that will be used as the reference point from where relative asset urls are calculated.  
+This determines where assets are exported to.  
+If you specify a relative path, it is resolved from the current filegroup's destination folder.
 
 ---
 ##### debug
@@ -101,6 +126,23 @@ Default: `'\n\n\n'` (three empty lines)
 
 This string will be appended to each module definition block.  
 Use this to increase the readability of the generated script by visually separating each module from the previous one.
+
+---
+##### extensions
+Type `string[]`  
+Default: `null`
+
+A list of external extension modules names to be loaded.  
+Use this to load 3rd party extensions.
+
+---
+##### bundledExtensions
+Type `string[]`  
+Default: all bundled extensions.
+
+Defines the list of extensions bundled with angular-builder.  
+This is a list of extension modules names to be loaded.  
+This is reserved for internal use, but could be overridden if you wish to completely replace the built-in behavior.
 
 ---
 ### Extra file group properties
