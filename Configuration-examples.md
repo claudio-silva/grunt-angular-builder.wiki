@@ -222,7 +222,7 @@ module.exports = function (grunt)
   grunt.loadNpmTasks ('grunt-contrib-concat');
   grunt.loadNpmTasks ('grunt-angular-templates');
   
-  grunt.registerTask ('release', ['clean', 'angular-builder:app', 'concat:app']);
+  grunt.registerTask ('release', ['clean', 'angular-builder:app', 'concat:app', 'ngtemplates:app']);
   grunt.registerTask ('debug', ['clean', 'angular-builder:app:debug']);
 
 };
