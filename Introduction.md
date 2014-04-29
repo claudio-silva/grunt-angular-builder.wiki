@@ -31,13 +31,17 @@ The only problem is, while Angular promotes modular development, it doesn't prov
 
 So, perhaps you're already facing one of these scenarios:
 
-- You're manually defining your source files' include order and are fed up with it.
+- You're manually defining your source files' include order and manually managing your modules' stylesheet and asset dependencies, but find it to be a lot of work, tedious and error-prone.
+
+Or
 
 - You tried to integrate AngularJS with RequireJS, Browserify or one of those other popular module loaders / optimizers /  packagers, but found it to be awkward to use an additional module dependency resolution system (with a very different philosophy) over a framework _that already has one_ (and just lacks the loading part).
 
+Or
+
 - You're using some hand-made custom solution but are not quite satisfied with it.
 
-If any of these ring a bell, then perhaps it's time for you to try the 'angular-builder'!
+If any of these ring a bell, this tool might be the answer you were looking for!
 
 ---
 
