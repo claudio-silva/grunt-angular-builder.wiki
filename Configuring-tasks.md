@@ -103,7 +103,7 @@ Use the `debug` task argument instead (see above).
 ---
 ##### externalModules
 Type `string|string[]`  
-Default: `null`
+Default: `'ng'`
 
 A list of module names to ignore when building.  
 
@@ -160,7 +160,7 @@ __Warning:__ the files must also be matched by `src` to be included.
 
 > __Note:__ patterns without slashes will match against the basename of the path even if it contains slashes, eg. pattern `*.js` will match filepath `path/to/file.js`.
 
-Usually, when a script file is found in the set of source files which doesn't contain a module declaration, that file is ignored.  
+Usually, when a script file is found in the set of source files which doesn't contain a module declaration, it is ignored.  
 But, if the file name and path matches a file name or glob pattern specified here, it will still be included.
 
 Non-module files are output in the same order they were read, and <b>before</b> any module.
