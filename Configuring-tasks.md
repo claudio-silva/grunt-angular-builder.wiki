@@ -118,7 +118,7 @@ Default: `['ng']`
 
 A list of framework built-in modules (ex. 'ng') that will always be appended to the `externalModules` list when running tasks, so that references to them are ignored by the builder.
 
-This should usually not be set by the user.
+This is reserved for internal use, but could be overridden if you wish to completely replace the built-in behavior.
 
 ---
 ##### indent
