@@ -103,13 +103,22 @@ Use the `debug` task argument instead (see above).
 ---
 ##### externalModules
 Type `string|string[]`  
-Default: `'ng'`
+Default: `''`
 
 A list of module names to ignore when building.  
 
 This allows the source code to contain references to modules not present in the build (ex. 3rd party libraries that are loaded independently).
 
 If a module reference (for module access or for declaring a dependency) is found in the source code, which targets a module that is not declared anywhere in the build's source files, the build operation aborts when that module name is not present on this list.
+
+---
+##### builtinModules
+Type `string[]`  
+Default: `['ng']`
+
+A list of framework built-in modules (ex. 'ng') that will always be appended to the `externalModules` list when running tasks, so that references to them are ignored by the builder.
+
+This should usually not be set by the user.
 
 ---
 ##### indent
