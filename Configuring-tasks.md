@@ -121,6 +121,14 @@ A list of framework built-in modules (ex. 'ng') that will always be appended to 
 This is reserved for internal use, but could be overridden if you wish to completely replace the built-in behavior.
 
 ---
+##### require
+Type `string[]`  
+Default: `[]`
+
+A list of file paths to prepend to the build output.
+This forces the inclusion of specific script files, independently of any source file scanning performed by Grunt.
+
+---
 ##### indent
 Type `string`  
 Default: `'  '` (two spaces)

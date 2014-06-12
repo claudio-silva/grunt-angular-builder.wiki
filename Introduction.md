@@ -45,4 +45,4 @@ If any of these ring a bell, this tool might be the answer you were looking for!
 
 ---
 
-Next: [Configuration examples](Configuration-examples)
+Next: [Building 3rd-party libraries](Building-3rd-party-libraries)
