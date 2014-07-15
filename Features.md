@@ -1,26 +1,60 @@
 ### Features
 
-This Grunt plugin:
+Angular Builder enhances your development workflow.
 
-1. Analyzes your AngularJS source code and "understands" module dependencies and the relationships between your files. No need for AMD or CommonJS loaders.
+With it, you can:
 
-2. Accepts source code split into as many files as you want and spread over any directory structure you prefer.
+#### Simplify your development
 
-3. Assembles one javascript file (or just a few) for production with all code assembled in the correct loading order required by your module's dependencies.
+- Write your code the way it is meant to be written, using only AngularJS native constructs, as if no module loading is required or necessary.
 
-4. Builds fast in debug mode by generating a single script that loads the original source files in the correct order (no minified or concatenated files in debug builds).
+- Split source code into as many files as you want, spread over any directory structure you prefer.
 
-5. Allows you to debug the source code in the browser itself and see readable source code for any debug breakpoint or error location, with the correct original line numbers.
+- You'll no longer need to use AMD, CommonJS or ES6 module loaders
+ (but you still can, if you want to).
 
-6. Includes in the build _only_ the modules that your app actually needs (and their corresponding stylesheets and assets) and discards dead code (**tree-shaking**).
+#### Optimize your applications
 
-7. It can also include in the build scripts that are not based on AngularJS. It can even perform dependency resolution on those files so that your application's modules can *require* specific javascript libraries, and those libraries, in turn, can *require* other libraries. 
+A multi-step build process, that brings you:
 
-8. Allows application code to reference modules and libraries that are not part of the build and are loaded independently.
+##### Code analysis
 
-9. Not only builds complete applications but also builds library projects, generating _readable_ redistributable source code files for them.
+- Angular Builder analyzes your AngularJS source code and "understands" module dependencies and the relationships between your files.
 
-10. Integrates easily with other Grunt plugins to expand your build process with minification, optimization, preprocessing and/or compilation steps.
+##### Optimization
 
-11. It has its own internal plugins (called 'middleware'). All the bundled functionality is provided by **10 internal middleware modules**. You can also **easily** write your own extensions to augment angular-builder's capabilities (or even replace them).
+- It merges and optimizes module declarations split into multiple files.
+
+##### Tree-shaking
+
+- It includes in the build _only_ the modules that your app actually needs (and their corresponding stylesheets and assets) and discards dead code.
+
+##### Packaging
+
+- It assembles one javascript file (or just a few) for production with all code assembled in the correct loading order required by your module's dependencies.
+
+#### Test and debug fast and easily
+
+- Angular Builder builds very fast in debug mode by generating a single script that loads the original source files in the correct order. There are no minified or concatenated files in debug builds.
+
+- It allows you to debug the source code in the browser itself and see readable source code for any debug breakpoint or error location, with the correct original line numbers.
+
+#### Integrate
+
+- Angular Builder can include in the build scripts that are not based on AngularJS. It can even perform dependency resolution on those files so that your application's modules can *require* specific javascript libraries, and those libraries, in turn, can *require* other libraries. 
+
+- It allows application code to reference modules and libraries that are not part of the build and are loaded independently.
+
+#### Distribute
+
+- Angular Builder not only builds complete applications but also builds library projects, generating _readable_ redistributable source code files for them.
+
+#### Extend
+
+- Angular Builder integrates easily with other Grunt plugins to expand your build process with minification, optimization, preprocessing and/or compilation steps.
+
+- It has its own internal plugins (called 'middleware').  
+All the bundled functionality is provided by **10 internal middleware modules**.
+
+- You can also **easily** write your own extensions to augment Angular Builder's capabilities (or even replace them).
 

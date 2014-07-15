@@ -2,7 +2,7 @@
 
 #### Introduction
 
-- [The case for an AngularJS build tool](wiki/Introduction)
+- [Introduction](wiki/Introduction)
 - [Features](wiki/Features)
 - [Angular Builder's limitations](wiki/Limitations)
 
