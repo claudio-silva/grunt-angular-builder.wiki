@@ -1,5 +1,3 @@
-### Features
-
 Angular Builder enhances your development workflow.
 
 With it, you can:
@@ -39,15 +37,24 @@ A multi-step build process, that brings you:
 
 - It allows you to debug the source code in the browser itself and see readable source code for any debug breakpoint or error location, with the correct original line numbers.
 
+#### Build large applications
+
+- Angular Builder can split a large, monolithic application into several libraries that can be combined at runtime and loaded in different configurations by a dinamically generated main module, based on user profile, permissions or any other criteria.
+
+- Libraries can exclude common code, which can be aggregated into the main application or into a separately loaded library.
+
 #### Integrate
 
-- Angular Builder can include in the build scripts that are not based on AngularJS. It can even perform dependency resolution on those files so that your application's modules can *require* specific javascript libraries, and those libraries, in turn, can *require* other libraries. 
+- Angular Builder can include in the build scripts that are not based on AngularJS.  
+It can even perform dependency resolution on those files so that your application's modules can *require* specific javascript libraries, and those libraries, in turn, can *require* other libraries.  
+You never have to use third-party module loaders, unless you really want to.
 
 - It allows application code to reference modules and libraries that are not part of the build and are loaded independently.
 
 #### Distribute
 
-- Angular Builder not only builds complete applications but also builds library projects, generating _readable_ redistributable source code files for them.
+- Angular Builder not only builds complete applications but also builds library projects, generating _readable_ redistributable source code files for them.  
+Build your reusable library into a single, readable and debuggable file, with all comments preserved, from which you can also generate a minimized, optimized file for distribution.
 
 #### Extend
 

@@ -1,4 +1,3 @@
----
 ### Basic Use
 
 This is the minimal recommended setup.
@@ -10,9 +9,9 @@ module.exports = function (grunt)
 
     'angular-builder': {
       options: {
-        main: 'mainModuleName'
+        mainModule: 'mainModuleName'
       },
-      application: {
+      app: {
         src:  'src/**/*.js',
         dest: 'build/project.js'
       }
@@ -30,7 +29,7 @@ module.exports = function (grunt)
 
 #### The recommended tasks alias
 
-Those two alias tasks registered at the bottom are customizable shortcuts to your build process. They can be expanded with additional subtasks provided by other Grunt plugins.
+Those two alias tasks registered at the bottom are customisable shortcuts to your build process. They can be expanded with additional subtasks provided by other Grunt plugins.
 
 To assemble a release build of your project, run the command:
 `grunt release`
@@ -66,7 +65,7 @@ module.exports = function (grunt)
 
     'angular-builder': {
       options:     {
-        main: '<%= conf.mainModuleName %>'
+        mainModule: '<%= conf.mainModuleName %>'
       },
       application: {
         files: [
@@ -157,6 +156,8 @@ As you can see, Angular-Builder integrates well with other Grunt plugins. Some t
 
 In this example, integration with other plugins is achieved via the `requiredStylesheets` and `requiredTemplates` configuration options. These are not defined anywhere in the Gruntfile; their values are exported by Angular-Builder when it is run.
 
+> Your module source code files must contain references to the required stylesheets and templates, as explained in [Including stylesheets in the build](Including-stylesheets-in-the-build) and the [Including templates in the build](Including-templates-in-the-build) pages.
+
 The `concat` plugin is responsible for concatenating all the required stylesheets into a single stylesheet file, in the order defined by Angular-Builder.
 
 The `ngtemplates` plugin is reponsible for concatenating all the required templates, in the order defined by Angular-Builder, and embedding them in a single javascript file using Angular's `$templateCache` service.
@@ -174,10 +175,11 @@ module.exports = function (grunt)
 
     'angular-builder': {
       options: {
-        main:            'mainModuleName'
-        buildAssets:     true,
-        assetsTargetDir: 'styles',
-        symlinkAssets:   true
+        mainModule:      'mainModuleName',
+        assets: {
+          enabled:   true,          targetDir: 'styles',
+          symlink:   true
+        }
       },
       app: {
         src:  'src/app/**/*.js',
@@ -229,8 +231,4 @@ module.exports = function (grunt)
 
 ```
 
-The debug task has no stylehseets or templates concatenation, as in debug mode they will be read directly from their original locations.
-
----
-
-Next: [Configuring tasks](Configuring-tasks)
+The debug task has no stylesheets or templates concatenation, as in debug mode they will be read directly from their original locations.

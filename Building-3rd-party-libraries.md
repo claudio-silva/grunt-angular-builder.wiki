@@ -1,5 +1,3 @@
-### Building 3rd party libraries
-
 You should have in mind that some third-party libraries are not "build friendly". It would be a major challenge for Angular Builder to support all the myriad ways code can be structured by other people.
 
 On the Wiki you'll find a page about writing "Build-enabled code".

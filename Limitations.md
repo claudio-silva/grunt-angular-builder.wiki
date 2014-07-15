@@ -1,5 +1,3 @@
-## Angular Builder's limitations
-
 ### The builder can't build source code that defines multiples modules in a single file.
 
 It would be very hard for the builder to find out which code belongs to each module and split it when necessary when those modules are intertwined in a single file. In those cases, there is usually some code that is common to several modules and that hampers the build process.
