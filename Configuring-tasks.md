@@ -325,7 +325,7 @@ Non-module files are output in the same order they were read, and <b>before</b> 
 If you specify a target or file group exclusively for standalone script files and append the result to other built files, you will have more control on the order of the assembled files.
 
 ---
-### Arguments
+## Arguments
 
 The build tool is a Grunt multi-task, so each property at the root level of the task configuration object is a target name.
 
@@ -356,18 +356,17 @@ When not specified (`false`), the tool builds a single optimized javascript file
 When specified (`true`), the tool builds a script that loads all the required source files in the correct loading order.
 
 ---
-### Composite builds
+## Multi-step builds
 
-It is possible to append the output of a build step to the output of another. That way, you can concatenate multiple libraries, for instance, to your main application file.
+It is possible to append the output of a build step to the output of another. That way, for instance, you can concatenate multiple angular-based libraries to your main application file.
 
 The main advantage of doing so, instead of using the `grunt-contrib-concat` plugin, is that it's simpler and faster this way and it avoids the creation of many temporary files.
 
-All you have to do is to make the properties `targetScript` or `targetCSS` of more than one file group or task target to have the same filename.
+All you have to do is to make the `dest` properties of more than one of the Gruntfile's file groups / task targets to have the same filename.
 
-Concatenation will be performed in the task precedence order.
+Concatenation will be performed in task precedence order.
 
-> This is specially useful if you need to mix AngularJS based code with non-AngularJS code and assemble it all into a single release file.
+> ### WARNING
+> Because Angular Builder always appends to the destination file (if it already exists), it is imperative that you **delete any output files from the previous build when starting a new one**!.
 
----
-
-Next: [Writing build enabled code](Writing-build-enabled-code)
+> You can use `grunt-contri-clean` as the first task on your build process to clear the output directory.

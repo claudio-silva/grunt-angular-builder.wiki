@@ -41,7 +41,3 @@ When your project is built in release mode, the build target folder becomes like
 The folder marked with an asterisk is a _symlink_ to the original `/src/module2/assets/module2`.
 
 As you can see, it's important that the folder inside `/assets` be named with an unique name (usually the module's name) so that, when published, the files it contains do not collide with any other module's assets.
-
----
-
-Next: [How the build process works](How-the-build-process-works)

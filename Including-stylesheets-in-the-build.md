@@ -1,4 +1,3 @@
----
 ### Why is stylesheets processing included in the builder?
 
 1. So that you can include in your build only the stylesheets that are **actually** required by your application (i.e. stylesheets from unused modules are not included).
@@ -49,7 +48,3 @@ The configuration property can then be used by other Grunt tasks, which can do w
 ### Examples
 
 See [Configuration Examples](Configuration-Examples).
-
----
-
-Next: - [Including templates in the build](Including-templates-in-the-build)

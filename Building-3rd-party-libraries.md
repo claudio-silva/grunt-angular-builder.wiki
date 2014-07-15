@@ -1,4 +1,3 @@
----
 ### Building 3rd party libraries
 
 You should have in mind that some third-party libraries are not "build friendly". It would be a major challenge for Angular Builder to support all the myriad ways code can be structured by other people.
@@ -22,22 +21,4 @@ But if they are compatible, it may be useful to include them in the angular-buil
 
 Having said this, rest assured that **it is possible** to build some of the most common Angular libraries out there.
 
-#### Compatibility with the standard Angular.js libraries
-
-An automated test is provided for building the standard Angular.js libraries that are optional parts of the framework.
-
-The libraries below were tested and they build successfully:
-
-- ngAnimate
-- ngCookies
-- ngResource
-- ngRoute
-- ngSanitize
-- ngTouch
-- ngLocale (the locale specific files, ex. `angular-locale_en-iso`)
-
-`angular-mocks` is not compatible, but you shouldn't include it in a production/debug build, anyway.
-
----
-
-Next: [Configuration examples](Configuration-examples)
+Read [Compatible libraries](wiki/Compatible-libraries) for more details about compatibility.

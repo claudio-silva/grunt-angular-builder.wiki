@@ -1,4 +1,3 @@
----
 ### Why is templates processing included in the builder?
 
 So that you can include in your build only the templates that are **actually** required by your application (i.e. templates from unused modules are not included).
@@ -47,7 +46,3 @@ The configuration property can then be used by other Grunt tasks, which can do w
 ### Examples
 
 See [Configuration Examples](Configuration-Examples).
-
----
-
-Next: [Assets management](Assets-management)
