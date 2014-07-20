@@ -41,4 +41,4 @@ As long as you follow those rules, your application or library will build just f
 
 ### Compatibility with third-party libraries
 
-Read [Compatible libraries](wiki/Compatible-libraries).
+Read [Compatible libraries](Compatible-libraries).
