@@ -3,7 +3,7 @@ It is meant to give you an overview of what the builder does so that you may und
 
 ### Main build functionality
 
-This only describes javascript source code processing (as implemented by the `analyzeSourceCode`, `makeDebugBuild` and `makeReleaseBuild` middlewares).  
+This only describes javascript source code processing (as implemented by the `analyzeSourceCode`, `buildForeignScripts`, `makeDebugBuild` and `makeReleaseBuild` middlewares).  
 Additional functionality is provided in parallel by other middleware modules (see below).
 
 #### Common steps
@@ -59,6 +59,6 @@ If running a release build, the following steps ensue:
 
 This changes the build configuration to include additional modules not referenced in the source code and generates a synthetic main module definition.
 
-#### Source paths exporting
+#### Source paths export
 
 The paths to all source code files, in the correct order determined by the dependency graph, are also exported for integration with other Grunt tasks.
