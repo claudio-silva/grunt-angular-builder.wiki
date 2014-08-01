@@ -214,8 +214,8 @@ Enables the Debug Builder.
 When false, no debug build will be generated.  
 When true, the builder generates a set of &lt;script> tags to include all the required source files in the correct loading order.
 
-> The use of this setting as an option is, probably, not what you want.
-> Use the `debug` task argument instead, as it allows using the same task target for both release and debug builds.
+> The use of this setting as an option is, probably, not what you want.  
+> Use the `debug` task argument instead, as it allows using the same task target for both release and debug builds.  
 > If you use this setting, you must also set `releaseBuild.enabled` to the opposite value.
 
 ---
@@ -242,8 +242,8 @@ Enables the Release Builder.
 When false, no release build will be generated.
 When true, the builder generates a single optimized javascript file with all required source code in the correct loading order.
 
-> The use of this setting as an option is, probably, not what you want.
-> Use the `debug` task argument instead, as it allows using the same task target for both release and debug builds.
+> The use of this setting as an option is, probably, not what you want.  
+> Use the `debug` task argument instead, as it allows using the same task target for both release and debug builds.  
 > If you use this setting, you must also set `debugBuild.enabled` to the opposite value.
 
 ---
