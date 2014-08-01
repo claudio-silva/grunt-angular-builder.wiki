@@ -18,12 +18,14 @@ module.exports = function (grunt)
         mainModule: 'main',
         releaseBuild: {
           moduleVar: 'module',
-          renameModuleRefs: true        },
+          renameModuleRefs: true
+        },
         debugBuild: {
           rebaseDebugUrls: [
             { match: /^client\//, replaceWith: '' },
             { match: /^tmp\//, replaceWith: 'js/' }
-          ]        }
+          ]
+        }
       }
   });
 };
@@ -214,6 +216,7 @@ When true, the builder generates a set of &lt;script> tags to include all the re
 
 > The use of this setting as an option is, probably, not what you want.
 > Use the `debug` task argument instead, as it allows using the same task target for both release and debug builds.
+> If you use this setting, you must also set `releaseBuild.enabled` to the opposite value.
 
 ---
 ##### debugBuild.rebaseDebugUrls
@@ -241,6 +244,7 @@ When true, the builder generates a single optimized javascript file with all req
 
 > The use of this setting as an option is, probably, not what you want.
 > Use the `debug` task argument instead, as it allows using the same task target for both release and debug builds.
+> If you use this setting, you must also set `debugBuild.enabled` to the opposite value.
 
 ---
 ##### releaseBuild.moduleVar
