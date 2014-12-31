@@ -1,12 +1,31 @@
-#### The builder can't build source code that defines multiples modules in a single **file.**
+#### You shouldn't define multiple modules in a single **file.**
 
-**Summary:** You can split a module into as many files as needed, but you can't mix modules in the same file.
+##### Summary
+
+> You can split a module into as many files as needed, but you should't mix modules in the same file.  
+Although you can do it, it is not recommended, as it hampers the builder's ability to optimize the source code.  
+
+##### Explanation
 
 When multiple modules are intertwined in a single file, there is usually some code that is common to several modules and it would be very hard for the builder to find out which code belongs to each module and split it when and where necessary.
 
+As such, when one of the modules declared in the same file is required by the application, all the remaining modules will be declared too, as it is not feasible to split the file.
+
+This will cause the inclusion in the build of declarations that will not be used by the application, therefore reducing the effectiveness of the building process.
+
+In some cases, the build may even fail.
+
+##### Note
+
+Some library authors (ex: ui-router) like to declare all modules in a single file and then add definitions to them in additional files. Many of these libraries can be built successfully, but it is best if you avoid doing that in your own code.
+
 #### You shouldn't try to build pre-built concatenated library files.
 
-**Summary:** Don't include `*.min.js` files in your build process. Use the original source files instead, if possible. Otherwise, read below.
+##### Summary
+
+> Don't include `*.min.js` files in your build process. Use the original source files instead, if possible. Otherwise, read below.
+
+##### Explanation
 
 If you are trying to include a single-file library into your build process, chances are it is a release-optimized file that is already built by some other means.
 
@@ -26,7 +45,11 @@ Possible solutions:
 
 #### The builder can't build AngularJS itself!
 
-**Summary:** Don't include `angular.js` or `angular.min.js` in your build.
+##### Summary
+
+> Don't include `angular.js` or `angular.min.js` in your build.
+
+##### Explanation
 
 Angular-builder can't (and shouldn't) build the Angular framework. Load it independently before your app code or have the builder include it via one the options mentioned above.
 
@@ -36,7 +59,11 @@ If you want to build code written in Coffeescript, Typescript, Dart or any other
 
 #### Write your code freely, but with some rules.
 
-**Summary:** If Angular Builder starts complaining about your code, read [writing build enabled code](Writing-build-enabled-code).
+##### Summary
+
+> If Angular Builder starts complaining about your code, read [writing build enabled code](Writing-build-enabled-code).
+
+##### Explanation
 
 You should have in mind that some javascript code is not "build friendly". It would be a major challenge for Angular Builder to support all the myriad ways code can be structured by other people.
 
