@@ -22,4 +22,9 @@ The libraries below were tested and they build successfully:
 
 For third-party libraries, your mileage will vary. I cannot guarantee compatibility will all angular code out there and, as such, recommend that you use angular-builder mainly for your own code and your own libraries.
 
-> I will add to this page more information about compatibility with some of the more common libraries out there when I get the time to properly test them.
+##### Libraries currently tested
+
+The following libraries were tested are are known to be _'build compatible'_.  
+Test-cases are included in the `/tests` folder.
+
+  - ui-router
