@@ -19,4 +19,4 @@ But if they are compatible, it may be useful to include them in the angular-buil
 
 Having said this, rest assured that **it is possible** to build some of the most common Angular libraries out there.
 
-Read [Compatible libraries](wiki/Compatible-libraries) for more details about compatibility.
+Read [Compatible libraries](Compatible-libraries) for more details about compatibility.
