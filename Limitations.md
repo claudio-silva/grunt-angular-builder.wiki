@@ -17,7 +17,9 @@ In some cases, the build may even fail.
 
 ##### Note
 
-Some library authors (ex: ui-router) like to declare all modules in a single file and then add definitions to them in additional files. Many of these libraries can be built successfully, but it is best if you avoid doing that in your own code.
+Some library authors (ex: ui-router) like to declare all modules in a single file and then add definitions to them in additional files.
+
+Many of these libraries can be built successfully, but it is best if you avoid doing that in your own code.
 
 #### You shouldn't try to build pre-built concatenated library files.
 
