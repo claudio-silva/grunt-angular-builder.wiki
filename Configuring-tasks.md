@@ -39,6 +39,13 @@ module.exports = function (grunt)
 These options configure Angular Builder's main program.
 
 ---
+##### buildMode
+Type `string`  
+Default: `''`
+
+When set to either `'debug'` or `'release'`, it overrides both the `debugBuild.enabled` and the `releaseBuild.enabled` options.
+
+---
 ##### mainModule
 Type `string`  
 Optional: `no`
