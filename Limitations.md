@@ -8,9 +8,11 @@
 
 Not needing to use those module systems in the first place **IS** the main purpose of this project, so this shouldn't come as a surprise! ;-)
 
-If you realy need (or want) the builder to track that kind of file dependencies, you can use [script references](Including-foreign-scripts-in-the-build).
+Using a foreign module system in your application's source files **is not needed nor recommended**. Angular Builder will still determine which files need to be included in the build, and in which order, even if you use alien module import declarations.
 
-Note that this is seldom a problem; in a normal build scenario, foreign module references should only be used internally by external libraries of your project, so you can always include those libraries in the build process as pre-built single-file sources.
+So you should rarely have a problem with this "limitation"; in a normal build scenario, foreign module references should only be used internally by external / third-party libraries of your project (because the respective authors did not use Angular Builder for their projects), so you can always include those libraries in the build process as pre-built single-file sources, which do not need to be assembled by Angular Builder.
+
+If, for some reason, your project's source files are not being built correctly due to the use of non-angular module imports/declarations, you can take full control of the build process and make the builder track that kind of file dependencies using [script references](Including-foreign-scripts-in-the-build).
 
 #### You shouldn't define multiple modules in a single **file.**
 
