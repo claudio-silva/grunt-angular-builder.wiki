@@ -14,7 +14,8 @@
 
 - [Including stylesheets in the build](Including-stylesheets-in-the-build)
 - [Including templates in the build](Including-templates-in-the-build)
-- [Assets management](Assets-management)
+- [Including foreign scripts in the build](Including-foreign-scripts-in-the-build)
+- [Including other asset files](Assets-management)
 
 #### Integration
 
