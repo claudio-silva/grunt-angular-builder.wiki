@@ -13,12 +13,13 @@ To declare a dependency between your module and one or more CSS stylesheets, inc
 //# stylesheet ("stylesheet/path/and/filename.css")
 ```
 
-> You can use any extension you want for your templates (ex: .css, .less, .scss, .styl).
+> You can use any extension you want for your stylesheets (ex: .css, .less, .scss, .styl).
 
 #### Multiple stylesheets
 ```js
 //# stylesheet ("path1/filename1.css", "../path2/filename2.css")
 ```
+> You can also use multiple `stylesheet` references.
 
 #### Glob patterns
 ```js
