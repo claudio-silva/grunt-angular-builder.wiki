@@ -17,6 +17,7 @@ To declare a dependency between your module and one or more templates, include o
 ```js
 //# template ("path1/filename1.html", "../path2/filename2.html")
 ```
+> You can also use multiple `template` references.
 
 #### Glob patterns
 ```js
@@ -29,7 +30,7 @@ Whenever a module is included in a build, all `template` build-directives presen
 
 This means that each individual source file may specify its template requirements.
 
-> Duplicate require directives are ignored, so each template is included only once.
+> Duplicate `template` directives are ignored, so each template is included only once.
 
 The specified path should be a relative path (not starting with `/`); it will be relative to the file containing the directive.
 
