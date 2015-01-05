@@ -136,7 +136,7 @@ Do what feels best for you.
 
 **One thing you shouldn't do, though, is to mix declarations for more than one module in the same source file!**  
 
-> The build tools accepts no more than one single module declaration (but supports many references to it) per source file.
+> Although you can do it, it is not recommended. See [Limitations](Limitations).
 
 Example directory structure (not mandatory):
 
