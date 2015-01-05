@@ -35,7 +35,7 @@ If running a release build, the following steps ensue:
     - The transformed source code fragments are concatenated into a single block wrapped by a self-invoking function.  
     The generated code follows this pattern:  
       
-            (function (exports) {
+            (function (module) {
               // all code fragments will be inserted here
             }) (angular.module('name', ['module1', 'module2', ...]));
           
@@ -50,9 +50,9 @@ If running a release build, the following steps ensue:
 - Scan all relevant stylesheets for references to external assets (images and fonts).
 - Copy the required assets to the configured release target folder. Alternatively, symlinks may be generated instead of copying files, if so is configured.
 
-#### Stylesheets and Templates
+#### Stylesheets, Templates and Non-Angular Script dependencies
 
-- Scan all source code for references to stylesheets and templates.
+- Scan all source code for references to stylesheets, templates and non-angular-based libraries.
 - Export the file paths of all references that belong to modules that are actually included in the output.
 
 #### Dependencies override
