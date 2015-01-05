@@ -50,10 +50,12 @@ If running a release build, the following steps ensue:
 - Scan all relevant stylesheets for references to external assets (images and fonts).
 - Copy the required assets to the configured release target folder. Alternatively, symlinks may be generated instead of copying files, if so is configured.
 
-#### Stylesheets, Templates and Non-Angular Script dependencies
+#### Stylesheets, Templates and Scripts dependencies
 
-- Scan all source code for references to stylesheets, templates and non-angular-based libraries.
+- Scan all source code for **references** to stylesheets, templates and non-angular-based libraries.
 - Export the file paths of all references that belong to modules that are actually included in the output.
+
+See [Including stylesheets in the build](Including-stylesheets-in-the-build), [Including templates in the build](Including-templates-in-the-build) and [Including foreign scripts in the build](Including-foreign-scripts-in-the-build) to know more about **references**.
 
 #### Dependencies override
 
