@@ -288,6 +288,20 @@ This string will be appended to each module definition block.
 Use this to increase the readability of the generated script by visually separating each module from the previous one.
 
 ---
+##### releaseBuild.outputModuleNames
+Type `boolean`  
+Default: `false`
+
+When true, for each module being output, a comment with the module's name is prepended to it.
+
+---
+##### releaseBuild.outputFileNames
+Type `boolean`  
+Default: `false`
+
+When true, for each file being output, a comment with the file's name is prepended to it.
+
+---
 ### OverrideDependencies middleware
 
 Allows the setting of the main module's dependencies via Grunt configuration options and synthetizes that module's declaration javascript code.
