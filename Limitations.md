@@ -1,3 +1,17 @@
+#### There is no built-in support for foreign module systems
+
+##### Summary
+
+> Only AngularJS module references are natively supported. Angular Builder is not able to process CommonJS, AMD or ES6 module references.
+
+##### Explanation
+
+Not needing to use those module systems in the first place **IS** the main purpose of this project, so this shouldn't come as a surprise! ;-)
+
+If you realy need (or want) the builder to track that kind of file dependencies, you can use [script references](Including-foreign-scripts-in-the-build).
+
+Note that this is seldom a problem; in a normal build scenario, foreign module references should only be used internally by external libraries of your project, so you can always include those libraries in the build process as pre-built single-file sources.
+
 #### You shouldn't define multiple modules in a single **file.**
 
 ##### Summary
