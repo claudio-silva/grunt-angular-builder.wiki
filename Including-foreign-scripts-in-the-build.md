@@ -42,9 +42,13 @@ This means that each individual source file may specify its script requirements.
 
 The specified path should be a relative path (not starting with `/`); it will be relative to the file containing the directive.
 
-### Handling the required templates
+### Handling the required scrips
 
 All required script paths are appended to a list of "forcibly included" scripts (see also the `require` Grunt task configuration option). These files will be included in the build output **before** angular-based script files.
+
+If any of those scripts is not pure javascript code (ex. CoffeeScript, TypeScript, etc.) the build-directive **must** reference the compiled javascript file, **not** the original source code file.
+
+You may compile non-javascript source files in a task that runs **before** the Angular Builder's task.
 
 > The list of scripts is sorted by the order in which they are required and takes into consideration the interconnected dependencies of your source code.
 
