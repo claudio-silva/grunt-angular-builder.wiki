@@ -32,7 +32,7 @@ Whenever a module is included in a build, all `stylesheet` build-directives pres
 
 This means that each individual source file may specify its style requirements.
 
-> Duplicate require directives are ignored, so each stylesheet is included only once.
+> Duplicate `stylesheet` directives are ignored, so each stylesheet is included only once.
 
 The specified path should be a relative path (not starting with `/`); it will be relative to the file containing the directive.
 
