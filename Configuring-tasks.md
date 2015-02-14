@@ -346,10 +346,15 @@ But, if the file name and path matches a file name or glob pattern specified her
 
 Non-module files are output in the same order they were read, and <b>before</b> any module.
 
-###### A word of caution
-> To include third-party libraries (ex: the angular framework itself) in the build output file, it is not advisable to do it this way. You may load those libraries via separate script tags on your html file, or you may use the `grunt-contrib-concat` plugin to prepend the library files to the build output.
+__Beware!__
 
-> Use `forceInclude` when you have non-angular javascript scripts that are part of your application (any application code not integrated into an angular module); do not use if for third-party libraries.
+To include third-party libraries (ex: the angular framework itself) in the build output file, it is not advisable to do it this way, for Angular Builder may still not include the code, as you might expect. If the library defines one or more angular modules, the file might be excluded from the build if the "tree shaking" algorithm determines that those modules are not **explicitly** required by your application.
+
+I recommend you use `forceInclude` only when you have non-angular javascript scripts that are part of your own application (i.e. any application code not integrated into an angular module); do not use if for third-party libraries.
+
+To load third-party libraries, the recommended way is to:
+ - load those libraries via separate script tags on your html file, or
+ - use the `grunt-contrib-concat` plugin to prepend the library files to the build output.
 
 ---
 ## Arguments
