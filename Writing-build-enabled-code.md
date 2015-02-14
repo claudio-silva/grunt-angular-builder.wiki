@@ -268,14 +268,19 @@ mod.service ('test', function () {
 
 ###### Warning
 > Although you may store a module reference in a variable, that variable **is confined to the file where it is declared**.  
-**You may not assign your module to a global variable** (nor is it a good practice). Also, you are not able to share such a variable between files related to the same module. It will not work! See below.
+**You may not assign your module to a global variable** (nor is it a good practice).  
+Also, you are not able to share such a variable between files related to the same module. It will not work! - Read the next section to know why.
+
+To effectively use Angular Builder, you should always have, at least, one `angular.module('name')` reference to a module on each file related to it.
 
 #### Avoid using global variables
 
 Angular Builder has specific code to detect the declaration of global variables and forbid it (only on 'release' mode), as your application code would behave differently on release and debug builds, due to the way the builder wraps and optimizes code on release builds.  
-Note: although you can still define global variables by specifically storing them on the `window` object, the builder will not make any use of them.
 
-Read [Unwrapped code](#unwrapped-code) above to know more about this.
+###### Note
+> Although you can still define global variables by specifically storing them on the `window` object, the builder will not use them for module resolution (see [the section above](#assigning-module-references-to-variables)).
+
+For further explanation about this topic, read the [Unwrapped code](#unwrapped-code) section above.
 
 #### Specifying the third parameter in a module declaration
 
