@@ -346,8 +346,10 @@ But, if the file name and path matches a file name or glob pattern specified her
 
 Non-module files are output in the same order they were read, and <b>before</b> any module.
 
-> You can append the current step's result script to another one that resulted from a previous build step.  
-If you specify a target or file group exclusively for standalone script files and append the result to other built files, you will have more control on the order of the assembled files.
+###### A word of caution
+> To include third-party libraries (ex: the angular framework itself) in the build output file, it is not advisable to do it this way. You may load those libraries via separate script tags on your html file, or you may use the `grunt-contrib-concat` plugin to prepend the library files to the build output.
+
+> Use `forceInclude` when you have non-angular javascript scripts that are part of your application (any application code not integrated into an angular module); do not use if for third-party libraries.
 
 ---
 ## Arguments
